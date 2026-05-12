@@ -1,0 +1,104 @@
+main {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 200px);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+}
+
+main form {
+  width: 100%;
+  max-width: 450px;
+  padding: 40px 35px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+main form:hover {
+  transform: translateY(-5px);
+}
+
+main form h2 {
+  text-align: center;
+  color: #006633;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+main form .input-group {
+  margin-bottom: 20px;
+}
+
+main form .input-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #006633;
+  font-size: 14px;
+  display: block;
+}
+
+main form .input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+main form .input-group input:focus {
+  border-color: #006633;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,102,51,0.1);
+}
+
+main form .button-container {
+  margin-top: 30px;
+  text-align: center;
+}
+
+main form .button-container button {
+  width: 100%;
+  background: linear-gradient(135deg, #006633 0%, #008844 100%);
+  color: white;
+  font-weight: bold;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+main form .button-container button:hover {
+  background: linear-gradient(135deg, #004422 0%, #006633 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,102,51,0.3);
+}
+
+main form .button-container button:active {
+  transform: translateY(0);
+}
+
+/* Enlace de registro/login */
+.auth-link {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #666;
+}
+
+.auth-link a {
+  color: #006633;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+  color: #ffd700;
+}
