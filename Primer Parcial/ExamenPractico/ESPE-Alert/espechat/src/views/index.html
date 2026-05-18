@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <title>ESPE-Alert | Centro de Control</title>
+  </head>
+  <body class="control-room">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">!</span>
+        <div>
+          <h1>ESPE-Alert</h1>
+          <p>Centro de Control</p>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span id="connection-status" class="status-chip is-waiting">
+          Conectando
+        </span>
+        <span class="operator-chip">
+          Emisor: <strong id="operator-name">Registrado</strong>
+        </span>
+      </div>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="command-panel" aria-labelledby="panel-title">
+        <div class="panel-heading">
+          <p class="eyebrow">Sistema de emergencias</p>
+          <h2 id="panel-title">Panel de emision</h2>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span class="metric-label">Conectados</span>
+            <strong id="connected-count">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Ultima alerta</span>
+            <strong id="last-alert-time">--:--:--</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Canal</span>
+            <strong>Seguro</strong>
+          </div>
+        </div>
+
+        <form id="alert-form" class="alert-form">
+          <fieldset class="alert-type-group">
+            <legend>Tipo de alerta</legend>
+            <button type="button" class="type-button is-active" data-alert-type="Seguridad">
+              Seguridad
+            </button>
+            <button type="button" class="type-button" data-alert-type="Incendio">
+              Incendio
+            </button>
+            <button type="button" class="type-button" data-alert-type="Medica">
+              Medica
+            </button>
+            <button type="button" class="type-button" data-alert-type="Evacuacion">
+              Evacuacion
+            </button>
+          </fieldset>
+
+          <label for="message">Detalle operativo</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            maxlength="500"
+            placeholder="Sector, situacion y accion requerida"
+            required
+          ></textarea>
+
+          <button id="send-message" class="btn primary alert-submit" type="submit">
+            Emitir alerta
+          </button>
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+
+      </section>
+
+      <section class="feed-panel" aria-labelledby="feed-title">
+        <div class="feed-heading">
+          <div>
+            <p class="eyebrow">Transmision en vivo</p>
+            <h2 id="feed-title">Alertas entrantes</h2>
+          </div>
+          <span class="feed-badge">Tiempo real</span>
+        </div>
+
+        <div id="all-messages" class="alert-feed" aria-live="polite">
+          <div id="empty-state" class="empty-state">
+            <strong>Sin alertas activas</strong>
+            <span>El canal queda listo para nuevos avisos.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

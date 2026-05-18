@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/register.css" />
+    <title>ESPE-Alert | Registro de Emisor</title>
+  </head>
+  <body class="register-room">
+    <header class="topbar auth-topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">!</span>
+        <div>
+          <h1>ESPE-Alert</h1>
+          <p>Acceso restringido</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="register-shell">
+      <section class="register-visual" aria-hidden="true">
+          <img 
+          src="img/espe.jpg" 
+          class="register-image"
+        />
+      </section>
+
+      <form action="#" method="post" class="card auth-card" id="form">
+        <p class="eyebrow">Identidad del emisor</p>
+        <h2>Registro de emisor</h2>
+
+        <div class="input-group">
+          <label for="username">Nombre del emisor</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="name"
+            maxlength="40"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn primary" id="login">
+          Entrar al panel
+        </button>
+        <p id="register-feedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </main>
+    <script src="js/register.js"></script>
+  </body>
+</html>
